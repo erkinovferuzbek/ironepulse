@@ -19,7 +19,7 @@
 .main-title {
     font-size: 40px;
     font-weight: 550;
-    color: #F0A8E1;
+    color: #128024;
     text-align: left;
     margin-top: 1rem;
     margin: 14px;
@@ -32,7 +32,7 @@
     margin: 14px;
 }
 .highlight {
-    color: #F0A8E1;
+    color: #128024;
     text-decoration: line-through;
 }
 .premium-box {
@@ -64,7 +64,7 @@
 }
 .premium-button {
     width: 100%;
-    background: #F0A8E1;
+    background: #128024;
     color: white;
     padding: 0.75rem;
     font-weight: bold;

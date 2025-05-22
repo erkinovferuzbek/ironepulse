@@ -7,7 +7,7 @@
 }
 .profile-title {
     text-align: center;
-    color: #F0A8E1;
+    color: #128024;
     margin: 20px 0;
     font-weight: bold;
 }
@@ -45,7 +45,7 @@
     border-radius: 50%;
 }
 .premium-card {
-    background-color: #3F313C;
+    background-color: #39473b;
     border-radius: 15px;
     padding: 20px;
     padding-top: 27px;
@@ -63,7 +63,7 @@
     font-family: 'Gropled', sans-serif !important;
 }
 .premium-link {
-    color: #F0A8E1;
+    color: #128024;
     font-size: 16px;
     text-decoration: none;
     line-height: 0.9;
@@ -156,7 +156,7 @@
     font-size: 18px;
 }
 .add-new {
-    color: #F0A8E1;
+    color: #128024;
     padding-left: 12px;
 }
 .dropdown-subtitle {
@@ -167,7 +167,7 @@
     color: #ffffff;
 }
 .subtitle-greyed {
-    color: #F0A8E1 !important;
+    color: #128024 !important;
     border-bottom: none;
 }
 .dropdown-item {
@@ -197,7 +197,7 @@
     margin-bottom: 12px;
 }
 .tariff-btn {
-    background-color: #F0A8E1;
+    background-color: #128024;
     color: white;
     padding: 10px;
     border-radius: 10px;
@@ -208,7 +208,7 @@
     transition: 0.2s ease;
 }
 .tariff-btn:hover {
-    background-color: #ff86e5;
+    background-color: #056816;
 }
 .dropdown-header-with-close {
     display: flex;

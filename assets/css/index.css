@@ -32,7 +32,7 @@ button {
   letter-spacing: 1.2px;
 }
 .container {
-    max-width: 450px;
+    max-width: 450px !important;
     padding: 14px !important;
 }
 h1 {
@@ -149,7 +149,7 @@ p {
 }
 .background-image {
   position: relative;
-  background: url('/images/home-back.webp') no-repeat center;
+  background: url('/images/home-back.jpg') no-repeat center;
   background-size: cover;
   padding: 20px 0;
   height: 400px;

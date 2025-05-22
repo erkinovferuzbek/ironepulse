@@ -15,7 +15,7 @@
           Режим «Создатель» где ты сможешь воплотить свои самые смелые идеи
           Оплачивай и начинаем прямо <br />
           сейчас!
-          <NuxtLink to="/styles" style="color: #F0A8E1">PREMIUM</NuxtLink>
+          <NuxtLink to="/styles" style="color: #128024">PREMIUM</NuxtLink>
         </p>
       </div>
     </div>
