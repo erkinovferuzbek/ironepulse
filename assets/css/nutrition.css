@@ -1,0 +1,97 @@
+/* .nutrition-page {
+  max-width: 450px;
+} */
+.section {
+  margin-top: 30px;
+}
+
+.card {
+  background: #1f1f1f !important;
+  padding: 15px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+input, select {
+  background: #131313;
+  border: 1px solid #333;
+  color: #fff;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.result {
+  color: #128024;
+  font-weight: bold;
+}
+
+.btn-primary {
+  background: #128024;
+  border: none;
+  padding: 10px;
+  color: #fff;
+  border-radius: 8px;
+}
+
+.btn-secondary {
+  background: transparent;
+  border: 1px solid #128024;
+  color: #128024;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.goal-cards {
+  display: flex;
+  gap: 10px;
+}
+
+.goal-card {
+  flex: 1;
+  padding: 10px;
+  background: #1f1f1f;
+  text-align: center;
+  border-radius: 8px;
+  color: #fff;
+}
+
+.goal-card.active {
+  background: #128024;
+}
+
+.goal-info {
+  margin-top: 10px;
+  background: #1f1f1f;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.diet-card {
+  background: #1f1f1f;
+  padding: 10px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+.supplement-card {
+  background: #1f1f1f;
+  padding: 10px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+.danger {
+  color: #ff6b6b;
+}
+
+.premium-box {
+  margin: 0 !important;
+  margin-top: 30px;
+  background: linear-gradient(135deg, #128024, #0f5e1d);
+  padding: 15px;
+  border-radius: 12px;
+  text-align: center;
+  color: white;
+}
