@@ -10,7 +10,7 @@
             вам нужно приобрести PREMIUM. Оплачивайте — и начинаем прямо сейчас! Суперскидка — только сейчас: -50%!
         </p>
         <span style="font-size: 20px;">
-            <span style="color: #128024; margin: 1rem; font-size: 24px;  font-family: Gropled, sans-serif">199 990
+            <span style="color: #00CFFF; margin: 1rem; font-size: 24px;  font-family: Gropled, sans-serif">199 990
                 сум</span>вместо&nbsp; <span class="highlight"
                 style=" font-family: Gropled, sans-serif; font-size: 24px">399 980
                 сум</span>

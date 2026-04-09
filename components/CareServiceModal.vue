@@ -11,9 +11,9 @@
                     </button>
                 </div>
                 <div class="care-main">
-                    <span class="care-text"> Нажмите на кнопку ниже, чтобы перейти <br>
-                        в нашу Службу заботы — мы всегда <br>
-                        готовы помочь вам и ответить на любые <br>
+                    <span class="care-text"> Нажмите на кнопку ниже, чтобы перейти
+                        в нашу Службу заботы — мы всегда
+                        готовы помочь вам и ответить на любые
                         вопросы</span>
                 </div>
                 <a href="https://t.me/king_006x" target="_blank" class="pereyti-btn" style="text-decoration: none;"

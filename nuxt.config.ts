@@ -19,9 +19,6 @@ export default defineNuxtConfig({
   ],
   app: {
     head: {
-      htmlAttrs: {
-        lang: 'ru'
-      },
       link: [
         {
           rel: 'preload',
@@ -33,7 +30,22 @@ export default defineNuxtConfig({
       ],
     }
   },
-  modules: ['@nuxt/image'],
+  modules: ['@nuxt/image', '@nuxtjs/i18n'],
+  i18n: {
+    locales: [
+      { code: 'uz', name: "O'zbekcha", file: 'uz.json' },
+      { code: 'en', name: 'English', file: 'en.json' },
+      { code: 'ru', name: 'Русский', file: 'ru.json' }
+    ],
+    defaultLocale: 'uz',
+    langDir: 'locales',
+    strategy: 'no_prefix',
+    detectBrowserLanguage: {
+      useCookie: true,
+      cookieKey: 'i18n_redirected',
+      redirectOn: 'root',
+    }
+  },
   image: {
     presets: {
       desktop: {
@@ -44,4 +56,4 @@ export default defineNuxtConfig({
       },
     },
   },
-})
+})

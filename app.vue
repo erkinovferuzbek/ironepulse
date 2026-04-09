@@ -13,7 +13,7 @@
 .app-wrapper {
   margin: 0;
   padding: 0;
-  background-color: #131313;
+  background-color: #222222;
   min-height: 100vh;
   width: 100vw;
   overflow-x: hidden;

@@ -10,9 +10,9 @@
     <!-- LIST -->
     <div class="ex-grid">
       <NuxtLink v-for="(ex, i) in filteredExercises" :key="i" class="ex-card"
-        :to="{ path: '/exercises-detail', query: { name: ex.name } }">
+        :to="{ path: '/exercises-detail', query: { id: ex.id } }">
         <NuxtImg :src="ex.img" />
-        <p>{{ ex.name }}</p>
+        <p>{{ $t(`exercises.${ex.id}.name`) }}</p>
       </NuxtLink>
     </div>
 
@@ -21,6 +21,7 @@
 <script setup>
 import { useRoute, useRouter } from 'vue-router'
 import { computed } from 'vue'
+import { getExercisesByCategory } from '~/services/exerciseService'
 
 const route = useRoute()
 const router = useRouter()
@@ -31,26 +32,8 @@ const goBack = () => {
   router.push('/exercises-category')
 }
 
-/* 🔥 DATA */
-const exercises = [
-  { name: "Bench Press", category: "Chest", img: "/images/home1.jpg" },
-  { name: "Push Ups", category: "Chest", img: "/images/home2.jpg" },
-
-  { name: "Pull Ups", category: "Back", img: "/images/home3.jpg" },
-  { name: "Deadlift", category: "Back", img: "/images/home4.jpg" },
-
-  { name: "Bicep Curl", category: "Biceps", img: "/images/home1.jpg" },
-  { name: "Hammer Curl", category: "Biceps", img: "/images/home2.jpg" },
-
-  { name: "Tricep Dips", category: "Triceps", img: "/images/home3.jpg" },
-  { name: "Pushdown", category: "Triceps", img: "/images/home4.jpg" },
-
-  { name: "Squat", category: "Legs", img: "/images/home1.jpg" },
-  { name: "Lunges", category: "Legs", img: "/images/home2.jpg" }
-]
-
-/* 🔥 FILTER */
+/* 🔥 FILTERED EXERCISES FROM SERVICE */
 const filteredExercises = computed(() => {
-  return exercises.filter(e => e.category === category)
+  return getExercisesByCategory(category)
 })
 </script>

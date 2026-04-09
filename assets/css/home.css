@@ -1,0 +1,230 @@
+.home-page {
+  background-color: #222222;
+  color: white;
+  min-height: 100vh;
+  max-width: 450px !important;
+  padding: 14px !important;
+  margin: auto;
+  padding-top: 0 !important;
+}
+
+/* HERO SECTION */
+.hero-section {
+  position: relative;
+  padding: 60px 20px;
+  text-align: center;
+  background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('/images/home-back.jpg');
+  background-size: cover;
+  background-position: center;
+  border-radius: 0 0 40px 40px;
+  margin-bottom: 25px;
+  overflow: hidden;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  animation: fadeInDown 0.8s ease-out;
+}
+
+.hero-title {
+  font-family: 'Gropled', sans-serif;
+  font-size: 42px;
+  line-height: 1.1;
+  margin-bottom: 16px;
+  background: linear-gradient(90deg, #ffffff, #00CFFF);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-subtitle {
+  font-size: 16px;
+  color: #cccccc;
+  max-width: 300px;
+  margin: 0 auto 24px;
+}
+
+.cta-buttons {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+/* CARDS COMMON */
+.section-title {
+  font-family: 'Gropled', sans-serif;
+  font-size: 22px;
+  margin-bottom: 20px;
+  /* padding: 0 20px; */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.see-all {
+  font-size: 14px;
+  color: #00CFFF;
+  cursor: pointer;
+}
+
+/* GOAL CARDS */
+.goals-grid {
+  display: flex;
+  gap: 12px;
+  padding: 0 0;
+  overflow-x: auto;
+  padding-bottom: 10px;
+  scrollbar-width: none;
+}
+
+.goal-card {
+  flex: 0 0 140px;
+  background: linear-gradient(135deg, #1c1c1c 0%, #002b36 100%);
+  padding: 10px 0;
+  border-radius: 20px;
+  text-align: center;
+  border: 1px solid #333;
+  transition: 0.3s;
+  max-width: 31%;
+}
+
+.goal-card:active {
+  transform: scale(0.95);
+  border-color: #00CFFF;
+}
+
+.goal-icon {
+  font-size: 32px;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.goal-text {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* PROGRAM CARD */
+.featured-section {
+  /* padding: 0 20px; */
+  margin-top: 0;
+}
+
+.featured-program-card {
+  background: linear-gradient(135deg, #1c1c1c 0%, #002b36 100%);
+  border-radius: 24px;
+  padding: 24px;
+  border: 1px solid #333;
+  position: relative;
+  overflow: hidden;
+}
+
+.program-tag {
+  background: #00CFFF;
+  color: black;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 10px;
+  text-transform: uppercase;
+  display: inline-block;
+  margin-bottom: 12px;
+}
+
+.program-info h4 {
+  font-family: 'Gropled', sans-serif;
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.program-info p {
+  font-size: 13px;
+  color: #aaaaaa;
+  margin-bottom: 20px;
+}
+
+/* POPULAR EXERCISES */
+.exercises-section {
+  margin-top: 20px;
+  /* padding: 0 20px; */
+}
+
+.exercise-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.exercise-item {
+  background: #1c1c1c;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid #333;
+  text-decoration: none;
+
+}
+
+.ex-image {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+}
+
+.ex-name {
+  padding: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  background: linear-gradient(90deg, #ffffff, #00CFFF);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+}
+
+/* MOTIVATION SECTION */
+.motivation-section {
+  margin: 20px 0px;
+  background: #1c1c1c;
+  padding: 24px;
+  border-radius: 24px;
+  border: 1px dashed #444;
+  text-align: center;
+}
+
+.quote-icon {
+  color: #00CFFF;
+  font-size: 24px;
+  margin-bottom: 12px;
+}
+
+.quote-text {
+  font-style: italic;
+  color: #dddddd;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ANIMATIONS */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease-out;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}

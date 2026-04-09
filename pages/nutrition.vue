@@ -1,123 +1,185 @@
 <template>
   <div class="nutrition-page container py-4">
+    <header class="reveal">
+      <h1>{{ $t('nutrition.title') }}</h1>
+      <p class="subtitle">{{ $t('nutrition.subtitle') }}</p>
+    </header>
 
-    <h1>Nutrition Guide</h1>
-    <p class="subtitle">
-      Eat smart. Train hard. Get results.
-    </p>
-
-    <!-- 🔥 CALORIE CALCULATOR -->
-    <div class="section">
-      <h2>Calories Calculator</h2>
-
-      <div class="card">
-        <input v-model.number="weight" type="number" placeholder="Weight (kg)" />
-        <input v-model.number="height" type="number" placeholder="Height (cm)" />
-        <input v-model.number="age" type="number" placeholder="Age" />
-
-        <select v-model="goal">
-          <option value="maintain">Maintain</option>
-          <option value="gain">Gain</option>
-          <option value="lose">Lose</option>
-        </select>
-
-        <button class="btn-primary" @click="calculateCalories">
-          Calculate
+    <!-- 📊 CALORIE CALCULATOR -->
+    <section class="section reveal">
+      <h2>⚡ {{ $t('nutrition.calorie_calculator') }}</h2>
+      <div class="glass-card">
+        <div class="row g-3">
+          <div class="col-6">
+            <label class="input-label">{{ $t('nutrition.gender') }}</label>
+            <select v-model="gender">
+              <option value="male">{{ $t('nutrition.male') }}</option>
+              <option value="female">{{ $t('nutrition.female') }}</option>
+            </select>
+          </div>
+          <div class="col-6">
+            <label class="input-label">{{ $t('nutrition.age') }}</label>
+            <input v-model.number="age" type="number" placeholder="25" />
+          </div>
+          <div class="col-6">
+            <label class="input-label">{{ $t('nutrition.weight') }}</label>
+            <input v-model.number="weight" type="number" placeholder="70" />
+          </div>
+          <div class="col-6">
+            <label class="input-label">{{ $t('nutrition.height') }}</label>
+            <input v-model.number="height" type="number" placeholder="175" />
+          </div>
+          <div class="col-12">
+            <label class="input-label">{{ $t('nutrition.activity') }}</label>
+            <select v-model="activityLevel">
+              <option value="1.2">{{ $t('nutrition.sedentary') }}</option>
+              <option value="1.375">{{ $t('nutrition.lightly_active') }}</option>
+              <option value="1.55">{{ $t('nutrition.moderately_active') }}</option>
+              <option value="1.725">{{ $t('nutrition.very_active') }}</option>
+              <option value="1.9">{{ $t('nutrition.extra_active') }}</option>
+            </select>
+          </div>
+          <div class="col-12">
+            <label class="input-label">{{ $t('nutrition.goal') }}</label>
+            <select v-model="goal">
+              <option value="maintain">{{ $t('nutrition.maintain') }}</option>
+              <option value="lose">{{ $t('nutrition.lose') }}</option>
+              <option value="gain">{{ $t('nutrition.gain') }}</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn-calc primary mt-4" @click="calculateCalories">
+          {{ $t('nutrition.calculate') }}
         </button>
 
-        <p v-if="calories" class="result">
-          Your daily calories: <strong>{{ calories }}</strong> kcal
-        </p>
-      </div>
-    </div>
-
-    <!-- 🔥 BMI -->
-    <div class="section">
-      <h2>BMI Calculator</h2>
-
-      <div class="card">
-        <button class="btn-secondary" @click="calculateBMI">
-          Calculate BMI
-        </button>
-
-        <p v-if="bmi" class="result">
-          BMI: <strong>{{ bmi }}</strong> — {{ bmiStatus }}
-        </p>
-      </div>
-    </div>
-
-    <!-- DAILY DIET -->
-    <div class="section">
-      <h2>Daily Diet</h2>
-
-      <div class="diet-card" v-for="meal in dailyDiet" :key="meal.title">
-        <h3>{{ meal.title }}</h3>
-        <p>{{ meal.desc }}</p>
-      </div>
-    </div>
-
-    <!-- GOALS -->
-    <div class="section">
-      <h2>Choose Your Goal</h2>
-
-      <div class="goal-cards">
-        <div v-for="g in goals" :key="g.title" class="goal-card" :class="{ active: selectedGoal?.title === g.title }"
-          @click="selectedGoal = g">
-          {{ g.title }}
+        <div v-if="calories" class="result text-center mt-3">
+          <span style="font-size: 24px;">{{ $t('nutrition.calories_result', { calories: calories }) }}</span>
         </div>
       </div>
+    </section>
 
-      <div v-if="selectedGoal" class="goal-info">
-        <p>{{ selectedGoal.desc }}</p>
+    <!-- ⚖️ BMI CALCULATOR -->
+    <section class="section reveal">
+      <h2>🚀 {{ $t('nutrition.bmi_calculator') }}</h2>
+      <div class="glass-card">
+        <button class="btn-calc secondary" @click="calculateBMI">
+          {{ $t('nutrition.calculate_bmi') }}
+        </button>
+
+        <div v-if="bmi" class="bmi-meter-container text-center">
+          <div style="font-size: 28px; font-weight: 800; color: #00CFFF;">{{ bmi }}</div>
+          <div style="font-size: 16px; margin-bottom: 15px;">{{ $t(`nutrition.bmi_status.${bmiStatus}`) }}</div>
+          <div class="bmi-bar">
+            <div class="bmi-segment under"></div>
+            <div class="bmi-segment normal"></div>
+            <div class="bmi-segment over"></div>
+            <div class="bmi-segment obese"></div>
+          </div>
+        </div>
       </div>
-    </div>
+    </section>
 
-    <!-- SUPPLEMENTS -->
-    <div class="section">
-      <h2>Supplements</h2>
-
-      <div class="supplement-card" v-for="s in supplements" :key="s.name">
-        <h3>{{ s.name }}</h3>
-        <p><b>What:</b> {{ s.what }}</p>
-        <p><b>When:</b> {{ s.when }}</p>
-        <p><b>Benefits:</b> {{ s.benefits }}</p>
-        <p class="danger"><b>Risks:</b> {{ s.risks }}</p>
+    <!-- 🍎 DAILY DIET -->
+    <section class="section reveal">
+      <h2>🥗 {{ $t('nutrition.daily_diet') }}</h2>
+      <div class="glass-card">
+        <div class="diet-item">
+          <div class="icon-box">🍳</div>
+          <div class="diet-content">
+            <h3>{{ $t('nutrition.breakfast.title') }}</h3>
+            <p>{{ $t('nutrition.breakfast.desc') }}</p>
+          </div>
+        </div>
+        <div class="diet-item">
+          <div class="icon-box">🍗</div>
+          <div class="diet-content">
+            <h3>{{ $t('nutrition.lunch.title') }}</h3>
+            <p>{{ $t('nutrition.lunch.desc') }}</p>
+          </div>
+        </div>
+        <div class="diet-item">
+          <div class="icon-box">🐟</div>
+          <div class="diet-content">
+            <h3>{{ $t('nutrition.dinner.title') }}</h3>
+            <p>{{ $t('nutrition.dinner.desc') }}</p>
+          </div>
+        </div>
       </div>
-    </div>
+    </section>
 
-    <!-- 🔥 PREMIUM BLOCK -->
-    <div class="premium-box">
-      <h3>Get Personal Diet Plan</h3>
-      <p>Custom meal plans based on your body & goal.</p>
-      <button class="btn-primary w-100">Unlock Premium</button>
-    </div>
+    <!-- 🎯 FITNESS GOALS -->
+    <section class="section reveal">
+      <h2>🏆 {{ $t('nutrition.choose_goal') }}</h2>
+      <div class="goal-tabs">
+        <div class="goal-tab" :class="{ active: selectedGoalKey === 'mass_gain' }" @click="selectedGoalKey = 'mass_gain'">
+          {{ $t('nutrition.mass_gain.title') }}
+        </div>
+        <div class="goal-tab" :class="{ active: selectedGoalKey === 'fat_loss' }" @click="selectedGoalKey = 'fat_loss'">
+          {{ $t('nutrition.fat_loss.title') }}
+        </div>
+        <div class="goal-tab" :class="{ active: selectedGoalKey === 'maintenance' }" @click="selectedGoalKey = 'maintenance'">
+          {{ $t('nutrition.maintenance.title') }}
+        </div>
+      </div>
+      <div class="glass-card p-3">
+        <p class="mb-0" style="font-size: 14px; color: #ccc;">{{ $t(`nutrition.${selectedGoalKey}.desc`) }}</p>
+      </div>
+    </section>
+
+    <!-- 💊 SUPPLEMENTS -->
+    <section class="section reveal">
+      <h2>💊 {{ $t('nutrition.supplements') }}</h2>
+      <div class="row g-3">
+        <div class="col-12" v-for="s in ['whey_protein', 'creatine', 'multivitamin']" :key="s">
+          <div class="glass-card p-3 mb-0">
+            <h3 style="font-size: 16px; color: #00CFFF;">{{ $t(`nutrition.${s}.name`) }}</h3>
+            <p style="font-size: 13px; color: #999; margin: 0;">{{ $t(`nutrition.${s}.benefits`) }}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 🌟 PREMIUM PROMO -->
+    <section class="reveal">
+      <div class="premium-promo">
+        <h3>{{ $t('nutrition.personal_plan') }}</h3>
+        <p>{{ $t('nutrition.custom_meal_plans') }}</p>
+        <button class="btn-calc primary w-100">{{ $t('nutrition.unlock_premium') }}</button>
+      </div>
+    </section>
 
   </div>
 </template>
 
-
-
 <script setup>
-import { ref } from 'vue'
+import { ref, onMounted } from 'vue'
 
-const weight = ref(null)
-const height = ref(null)
-const age = ref(null)
+const gender = ref("male")
+const weight = ref(70)
+const height = ref(175)
+const age = ref(25)
+const activityLevel = ref("1.2")
 const goal = ref("maintain")
 
 const calories = ref(null)
 const bmi = ref(null)
 const bmiStatus = ref("")
+const selectedGoalKey = ref("maintenance")
 
 function calculateCalories() {
   if (!weight.value || !height.value || !age.value) return
 
-  let bmr = 10 * weight.value + 6.25 * height.value - 5 * age.value + 5
+  // Mifflin-St Jeor Formula
+  let bmrValue = 10 * weight.value + 6.25 * height.value - 5 * age.value
+  if (gender.value === "male") bmrValue += 5
+  else bmrValue -= 161
 
-  if (goal.value === "gain") bmr += 300
-  if (goal.value === "lose") bmr -= 300
+  let totalCalories = bmrValue * parseFloat(activityLevel.value)
 
-  calories.value = Math.round(bmr)
+  if (goal.value === "gain") totalCalories += 300
+  if (goal.value === "lose") totalCalories -= 400
+
+  calories.value = Math.round(totalCalories)
 }
 
 function calculateBMI() {
@@ -126,48 +188,35 @@ function calculateBMI() {
   let h = height.value / 100
   let value = weight.value / (h * h)
 
-  bmi.value = value.toFixed(1)
+  bmi.value = parseFloat(value.toFixed(1))
 
-  if (value < 18.5) bmiStatus.value = "Underweight"
-  else if (value < 25) bmiStatus.value = "Normal"
-  else if (value < 30) bmiStatus.value = "Overweight"
-  else bmiStatus.value = "Obese"
+  if (value < 18.5) bmiStatus.value = "underweight"
+  else if (value < 25) bmiStatus.value = "normal"
+  else if (value < 30) bmiStatus.value = "overweight"
+  else bmiStatus.value = "obese"
 }
 
-/* DATA */
-const dailyDiet = [
-  { title: "Breakfast", desc: "Eggs, oats, banana." },
-  { title: "Lunch", desc: "Chicken, rice, vegetables." },
-  { title: "Dinner", desc: "Fish, salad, healthy fats." }
-]
+// Reveal Animation
+onMounted(() => {
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('active');
+      }
+    });
+  }, { threshold: 0.1 });
 
-const goals = [
-  { title: "Mass Gain", desc: "Eat more calories, focus on protein." },
-  { title: "Fat Loss", desc: "Eat less, burn more, high protein." },
-  { title: "Maintenance", desc: "Balanced diet, stay consistent." }
-]
-
-const supplements = [
-  {
-    name: "Protein",
-    what: "Helps reach protein needs",
-    when: "After workout",
-    benefits: "Muscle growth",
-    risks: "Overuse = kidney stress"
-  },
-  {
-    name: "Creatine",
-    what: "Boost strength",
-    when: "Daily",
-    benefits: "More power",
-    risks: "Water retention"
-  },
-  {
-    name: "BCAA",
-    what: "Recovery amino acids",
-    when: "During workout",
-    benefits: "Less fatigue",
-    risks: "Not needed always"
-  }
-]
+  reveals.forEach(el => observer.observe(el));
+});
 </script>
+
+<style scoped>
+@import "~/assets/css/nutrition.css";
+
+/* Extra layout fixes if needed */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+}
+</style>

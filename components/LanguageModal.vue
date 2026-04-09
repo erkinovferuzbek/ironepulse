@@ -11,7 +11,7 @@
         </div>
         <div class="language-main language-body">
           <div class="language-selection">
-            <h2 class="language-title">Выбор языка</h2>
+            <h2 class="language-title">{{ $t('languages.select_language') }}</h2>
             <label class="language-option">
               <input type="radio" value="uz" v-model="selectedLanguage" />
               O’zbekcha
@@ -33,7 +33,15 @@
 <script setup>
 const props = defineProps(['visible'])
 const emit = defineEmits(['close'])
-const selectedLanguage = ref('ru')
+const { locale, setLocale } = useI18n()
+
+const selectedLanguage = computed({
+  get: () => locale.value,
+  set: (val) => {
+    setLocale(val)
+  }
+})
+
 const closeModal = () => {
   emit('close')
 }
@@ -44,4 +52,4 @@ watch(() => props.visible, (newVisible) => {
     document.body.style.overflow = 'auto'
   }
 })
-</script>
+</script>

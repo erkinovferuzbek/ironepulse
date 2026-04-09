@@ -1,9 +1,10 @@
 .style-wrapper {
-    background: #131313;
+    background: #222222;
     padding: 14px;
     max-width: 450px;
     margin: 0 auto;
 }
+
 .style-heading {
     font-weight: bold;
     color: #fff;
@@ -11,15 +12,18 @@
     line-height: 1.2;
     letter-spacing: 1.2px;
 }
+
 .highlight {
     color: #F0A8E1;
 }
+
 .style-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 1rem;
     margin-bottom: 2rem;
 }
+
 .style-card {
     border-radius: 10px;
     overflow: hidden;
@@ -30,6 +34,7 @@
     flex-direction: column;
     justify-content: end;
 }
+
 .style-title {
     color: white;
     font-size: 14px;

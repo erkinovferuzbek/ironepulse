@@ -12,24 +12,28 @@
     z-index: 50;
     overflow-y: auto;
 }
+
 .payment-content {
-    background-color: #131313;
+    background-color: #222222;
     border-radius: 1rem 1rem 0 0;
     padding: 16px;
     width: 100%;
     max-width: 500px;
     height: 50%;
 }
+
 .payment-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin-bottom: 16px;
 }
+
 .payment-title {
     color: white;
     font-size: 1rem;
 }
+
 .payment-close-btn {
     color: white;
     font-size: 1.5rem;
@@ -37,11 +41,13 @@
     border: none;
     cursor: pointer;
 }
+
 .payment-methods {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 16px;
 }
+
 .payment-button {
     display: flex;
     justify-content: center;
@@ -54,12 +60,15 @@
     cursor: pointer;
     z-index: 1;
 }
+
 .payment-button:hover {
     background: rgba(255, 255, 255, 0.001);
 }
+
 .payment-icon {
     height: 2.3rem;
 }
+
 .fixed-footer {
     position: fixed;
     bottom: 0;
@@ -68,15 +77,18 @@
     background-color: #333;
     z-index: 100;
 }
+
 .fade-scale-enter-active,
 .fade-scale-leave-active {
     transition: all 0.3s ease;
 }
+
 .fade-scale-enter-from,
 .fade-scale-leave-to {
     opacity: 0;
     transform: scale(0.95);
 }
+
 .fade-scale-enter-to,
 .fade-scale-leave-from {
     opacity: 1;

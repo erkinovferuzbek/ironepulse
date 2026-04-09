@@ -1,54 +1,160 @@
-.programs-wrapper {
-  max-width: 450px;
-  margin: 0 auto;
-  padding: 14px;
-  background: #131313;
+.programs-page {
+  background-color: #222222;
+  color: white;
+  min-height: 100vh;
+  padding-bottom: 90px;
 }
 
 .title {
-  color: #fff;
-  font-size: 28px;
+  font-family: 'Gropled', sans-serif;
+  font-size: 32px;
+  background: linear-gradient(90deg, #fff, #00CFFF);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 8px;
 }
 
 .subtitle {
-  color: #aaa;
+  color: #888;
   font-size: 14px;
-  margin-bottom: 20px;
+  margin-bottom: 30px;
 }
 
+/* CARDS */
 .program-grid {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
+  display: grid;
+  gap: 20px;
 }
 
 .program-card {
   position: relative;
-  border-radius: 15px;
+  height: 180px;
+  border-radius: 24px;
   overflow: hidden;
   cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .program-card img {
   width: 100%;
-  height: 160px;
+  height: 100%;
   object-fit: cover;
 }
 
-.overlay {
+.program-card .overlay {
   position: absolute;
-  bottom: 0;
-  width: 100%;
-  padding: 10px;
-  background: rgba(0,0,0,0.6);
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.2) 60%);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
 }
 
-.overlay h3 {
-  color: #fff;
+.program-card h3 {
+  font-size: 20px;
   margin: 0;
 }
 
-.overlay p {
-  color: #ccc;
+.program-card .badge {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: rgba(0, 207, 255, 0.8);
+  color: black;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* DAY LIST */
+.day-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.day-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 20px;
+  border-radius: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: 0.2s;
+  cursor: pointer;
+}
+
+.day-card:hover {
+  background: rgba(0, 207, 255, 0.1);
+  border-color: rgba(0, 207, 255, 0.3);
+}
+
+.day-info h4 {
+  font-size: 16px;
+  margin: 0;
+}
+
+.day-info p {
   font-size: 12px;
+  color: #666;
+  margin: 0;
+}
+
+.nav-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #00CFFF;
+  font-size: 14px;
+  margin-bottom: 20px;
+  cursor: pointer;
+}
+
+/* EXERCISE LIST */
+.exercise-list-small {
+  margin-top: 20px;
+}
+
+.ex-small-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 16px;
+  margin-bottom: 10px;
+}
+
+.ex-small-item img {
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.ex-small-info h5 {
+  font-size: 14px;
+  margin: 0;
+}
+
+.ex-small-info p {
+  font-size: 11px;
+  color: #666;
+  margin: 0;
+}
+
+/* REVEAL ANIMATION */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.6s ease-out;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
 }
